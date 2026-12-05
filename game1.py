@@ -3,29 +3,26 @@ pygame.init()
 import random
 WIDTH = 800
 HEIGHT = 600
-screen = pygame.display.set_mode((WIDTH, HEIGHT))
+screen = pygame.display.set_mode()
 FPS = 60
+x,y = 400, 300
+speed = 5
+size = 50
 clock = pygame.time.Clock()
-color = (100, 200, 100)
-
-f = pygame.font.SysFont("arial", 22)
-score = 0
 running = True
 while running == True:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
-        if event.type == pygame.MOUSEBUTTONDOWN:
-            r= random.randint(0, 255)
-            g= random.randint(0, 255)
-            b= random.randint(0, 255)
-            color = (r,g,b)
         if event.type == pygame.KEYDOWN:
-            if event.key == pygame.K_SPACE:
-                color = "black"
-    # screen.fill((100, 200, 100))
-    screen.fill(color)
-    score_text = f.render(f"Score {score}", True, "white")
-    screen.blit(score_text, (10, 10))
+            if event.key == pygame.K_ESCAPE:
+                running = False
+    keys = pygame.key.get_pressed()
+    if keys[pygame.K_LEFT] or keys[pygame.K_a]: x -= speed
+    if keys[pygame.K_RIGHT] or keys[pygame.K_d]: x += speed
+    if keys[pygame.K_UP] or keys[pygame.K_w]: y -= speed
+    if keys[pygame.K_DOWN] or keys[pygame.K_s]: y += speed
+    screen.fill((20, 20, 40))
+    pygame.draw.rect(screen, (60, 200, 120), (x,y, size, size), border_radius=10)
     pygame.display.update()
     clock.tick(FPS)
